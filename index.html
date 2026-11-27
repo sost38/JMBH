@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>이재명 정부 청와대 인물도 — 2026년 11월 기준</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#101817;
+  --ink-2:#3c4a48;
+  --ink-3:#6d7d7a;
+  --paper:#f1f3f2;
+  --card:#ffffff;
+  --rule:#d3dad8;
+  --tile:#1d4c48;        /* 청기와 */
+  --tile-2:#2f6f68;
+  --danchong-red:#a33b2a; /* 단청 장단 */
+  --danchong-blue:#2b4d86;/* 단청 군청 */
+  --danchong-ochre:#a8792a;
+  --stay:#2f6f68;
+  --move:#2b4d86;
+  --swap:#a8792a;
+  --new:#a33b2a;
+  --vacant:#8d9694;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px 90px}
+
+/* ── header ─────────────────────────────── */
+header{
+  border-bottom:2px solid var(--tile);
+  padding:34px 0 20px; margin-bottom:26px;
+}
+.eyebrow{
+  font-size:11.5px; letter-spacing:.18em; font-weight:700;
+  color:var(--tile); text-transform:uppercase; margin:0 0 10px;
+}
+h1{
+  font-size:clamp(27px,4.6vw,44px); line-height:1.15; margin:0 0 12px;
+  font-weight:800; letter-spacing:-.028em;
+}
+h1 em{font-style:normal;color:var(--tile)}
+.deck{margin:0 0 18px;color:var(--ink-2);font-size:15.5px;line-height:1.6}
+.srcbar{
+  display:flex;flex-wrap:wrap;gap:8px 26px;
+  font-size:12.5px;color:var(--ink-3);
+  border-top:1px solid var(--rule);padding-top:14px;
+}
+.srcbar b{color:var(--ink-2);font-weight:600}
+.srcbar a{color:var(--tile);text-decoration:none;border-bottom:1px solid var(--rule)}
+.srcbar a:hover{border-color:var(--tile)}
+
+/* ── tabs ───────────────────────────────── */
+nav.tabs{display:flex;gap:2px;margin:0 0 24px;flex-wrap:wrap}
+.tab{
+  appearance:none;border:1px solid var(--rule);border-bottom:none;background:transparent;
+  font:inherit;font-weight:600;font-size:13.5px;color:var(--ink-3);
+  padding:10px 18px;cursor:pointer;border-radius:6px 6px 0 0;
+}
+.tab[aria-selected="true"]{background:var(--tile);border-color:var(--tile);color:#fff}
+.tab:focus-visible{outline:2px solid var(--danchong-blue);outline-offset:2px}
+.panelwrap{border-top:1px solid var(--rule);padding-top:26px}
+[hidden]{display:none !important}
+
+/* ── legend ─────────────────────────────── */
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px}
+.key{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:5px 12px 5px 9px;
+  cursor:pointer;color:var(--ink-2);
+}
+.key[aria-pressed="false"]{opacity:.4}
+.key i{width:9px;height:9px;border-radius:2px;display:block}
+.key .n{color:var(--ink-3);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* ── president ──────────────────────────── */
+.prez{
+  background:var(--tile);color:#fff;border-radius:10px;padding:16px 22px;
+  display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px;
+}
+.prez .role{font-size:12px;letter-spacing:.16em;font-weight:700;opacity:.72}
+.prez .who{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.stem{width:2px;height:20px;background:var(--rule);margin:0 auto}
+
+/* ── columns ────────────────────────────── */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+@media(max-width:960px){.cols{grid-template-columns:1fr}}
+.col{background:transparent}
+.colhead{
+  background:var(--ink);color:#fff;border-radius:8px 8px 0 0;
+  padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+}
+.colhead .t{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.colhead .c{font-size:11.5px;opacity:.62;font-variant-numeric:tabular-nums}
+.colhead.security{background:var(--ink-3)}
+.colbody{border:1px solid var(--rule);border-top:none;border-radius:0 0 8px 8px;background:#e9ecebaa;padding:12px;display:flex;flex-direction:column;gap:10px}
+
+/* ── unit card ──────────────────────────── */
+.unit{background:var(--card);border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.unit>.uh{
+  padding:10px 13px;border-left:4px solid var(--tile-2);
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.unit>.uh .ul{font-size:10.5px;letter-spacing:.13em;font-weight:700;color:var(--ink-3);display:block;margin-bottom:2px}
+.unit>.uh .un{font-size:15px;font-weight:800;letter-spacing:-.015em}
+.unit>.uh .un small{font-weight:600;font-size:12px;color:var(--ink-3);margin-left:5px}
+.unit.direct>.uh{border-left-color:var(--ink-3)}
+.unit.vacanthead>.uh{border-left-color:var(--vacant)}
+.subs{border-top:1px dashed var(--rule);padding:9px 11px;display:flex;flex-direction:column;gap:1px}
+.row{
+  display:flex;align-items:baseline;gap:8px;padding:5px 4px;border-radius:4px;
+  font-size:13.5px;
+}
+.row:hover{background:#f4f6f5}
+.row .dot{width:7px;height:7px;border-radius:2px;flex:none;transform:translateY(-1px)}
+.row .post{color:var(--ink-3);font-size:12.5px;flex:1;min-width:0}
+.row .name{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.row.is-vacant .name{color:var(--vacant);font-weight:600}
+.row .note{display:block;font-size:11px;color:var(--ink-3);font-weight:400;margin-top:1px}
+.row.clickable{cursor:pointer}
+.row.clickable:focus-visible{outline:2px solid var(--danchong-blue);outline-offset:-2px}
+.row .cnt{font-size:10.5px;font-weight:700;color:var(--ink-3);background:#eef1f0;border-radius:999px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.row.open .cnt{background:var(--tile);color:#fff}
+.row .caret{font-size:9px;color:var(--ink-3);transition:transform .18s;display:inline-block;width:8px}
+.row.open .caret{transform:rotate(90deg);color:var(--tile)}
+.staffbox{margin:1px 0 7px 15px;padding:8px 11px;border-left:2px solid var(--rule);background:#f7f9f8;border-radius:0 5px 5px 0}
+.sgrp{display:flex;gap:8px;align-items:baseline;margin-bottom:5px}
+.sgrp:last-child{margin-bottom:0}
+.sgrp .gl{flex:none;width:52px;font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.03em;padding-top:2px}
+.sgrp .names{display:flex;flex-wrap:wrap;gap:3px 7px}
+.sn{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.sn.senior{font-weight:800;color:var(--danchong-blue);border-bottom:1.5px solid #c3d0ea}
+.sn.aide{font-weight:600;color:var(--ink)}
+.sn.support{color:var(--ink-3)}
+.sn em{font-style:normal;font-size:10px;color:var(--ink-3);margin-left:2px}
+.expandbar{display:flex;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:var(--ink-3);flex-wrap:wrap}
+.expandbar button{font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border:1px solid var(--rule);background:var(--card);border-radius:999px;cursor:pointer;color:var(--ink-2)}
+.expandbar button:hover{border-color:var(--tile);color:var(--tile)}
+
+/* ── signature: flow ────────────────────── */
+.flowbox{
+  background:var(--card);border:1px solid var(--rule);border-radius:9px;
+  padding:20px 22px;margin:0 0 24px;
+}
+.flowbox h3{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.postbox{border-left:4px solid var(--danchong-red)}
+.postlist{display:flex;flex-direction:column;gap:2px}
+.pl{display:grid;grid-template-columns:52px 92px 1fr;gap:10px;align-items:baseline;padding:9px 2px;border-top:1px solid var(--rule)}
+.pl:first-child{border-top:none}
+@media(max-width:700px){.pl{grid-template-columns:52px 1fr}.pl .pn{grid-column:1/-1}}
+.pl .pd{font-size:12px;font-weight:800;color:var(--danchong-red);font-variant-numeric:tabular-nums}
+.pl .pp{font-size:12px;font-weight:700;color:var(--ink-3)}
+.pl .pv{font-size:14px}
+.pl .pv b{font-weight:800}
+.pl .pn{grid-column:3;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+@media(max-width:700px){.pl .pn{margin-top:2px}}
+.flowbox p.sub{margin:0 0 18px;font-size:13px;color:var(--ink-3)}
+.flow{display:flex;flex-direction:column;gap:14px}
+.fl{display:grid;grid-template-columns:1fr 68px 1fr;align-items:center;gap:0}
+@media(max-width:620px){.fl{grid-template-columns:1fr;gap:4px}.fl .arrow{transform:rotate(90deg);height:26px}}
+.fl .box{
+  border:1px solid var(--rule);border-radius:6px;padding:9px 12px;background:#fbfcfc;
+}
+.fl .box.to{border-color:var(--danchong-blue);background:#f4f7fd}
+.fl .box .p{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
+.fl .box .n{font-size:14.5px;font-weight:800}
+.fl .arrow{position:relative;height:2px;background:var(--danchong-blue);opacity:.5}
+.fl .arrow::after{
+  content:"";position:absolute;right:0;top:50%;width:8px;height:8px;
+  border-top:2px solid var(--danchong-blue);border-right:2px solid var(--danchong-blue);
+  transform:translate(0,-50%) rotate(45deg);opacity:1;
+}
+.fl .who{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:var(--card);padding:0 5px;font-size:12px;font-weight:800;color:var(--danchong-blue);white-space:nowrap;
+}
+
+/* ── table ──────────────────────────────── */
+.tablewrap{background:var(--card);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.09em;font-weight:700;
+  position:sticky;top:0;z-index:2;
+}
+tbody tr:hover{background:#f5f7f6}
+td.b{font-weight:700}
+td .chg{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+.filters input{
+  font:inherit;font-size:13.5px;padding:9px 13px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--card);width:240px;
+}
+.filters input:focus{outline:2px solid var(--tile);outline-offset:-1px;border-color:var(--tile)}
+.hint{font-size:12.5px;color:var(--ink-3)}
+
+/* ── stats ──────────────────────────────── */
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:26px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:16px 18px}
+.stat .lab{font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--ink-3);margin-bottom:6px}
+.stat .big{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .delta{font-size:13px;font-weight:700;color:var(--danchong-red);margin-left:7px}
+.stat .foot{font-size:12px;color:var(--ink-3);margin-top:7px}
+.bars{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:20px 22px}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-bottom:13px}
+@media(max-width:620px){.bar{grid-template-columns:1fr}}
+.bar .bl{font-size:13px;font-weight:600}
+.bar .bl small{display:block;color:var(--ink-3);font-weight:400;font-size:11.5px}
+.bar .track{display:flex;flex-direction:column;gap:4px}
+.bar .b{height:15px;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-size:11px;font-weight:700;min-width:32px;font-variant-numeric:tabular-nums;transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.bar .b.t1{background:#aab4b2}
+.bar .b.t2{background:var(--tile-2)}
+.bar .b.t3{background:var(--tile)}
+.barkey{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-3);margin-top:10px}
+.barkey span{display:inline-flex;align-items:center;gap:6px}
+.barkey i{width:11px;height:11px;border-radius:2px;display:block}
+.barkey i.t1{background:#aab4b2}.barkey i.t2{background:var(--tile-2)}.barkey i.t3{background:var(--tile)}
+.gtag{font-size:10px;font-weight:600;color:var(--ink-3);background:#eef1f0;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+tr.is-gone td{color:var(--ink-3)}
+tr.is-gone td.b{font-weight:600}
+
+.note-block{
+  background:#fffdf5;border:1px solid #e6dcc0;border-left:4px solid var(--danchong-ochre);
+  border-radius:6px;padding:14px 17px;font-size:13px;color:var(--ink-2);margin:22px 0 0;
+}
+.note-block b{color:var(--ink)}
+.note-block ul{margin:8px 0 0;padding-left:19px}
+.note-block li{margin-bottom:5px}
+.row[data-k="post"] .name{border-bottom:1.5px dashed var(--danchong-red);padding-bottom:1px}
+sup{font-size:9.5px;font-weight:700;color:var(--danchong-red);vertical-align:super;line-height:0;margin-left:1px}
+footer{margin-top:46px;padding-top:20px;border-top:2px solid var(--tile)}
+footer h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--tile)}
+ol.fn{margin:0;padding:0;list-style:none;counter-reset:fn;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+ol.fn li{counter-increment:fn;padding-left:26px;position:relative;margin-bottom:9px}
+ol.fn li::before{content:counter(fn);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--tile);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.fn a{color:var(--tile);text-decoration:none;border-bottom:1px solid var(--rule);word-break:break-all}
+ol.fn a:hover{border-color:var(--tile)}
+.fn-tail{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-3);line-height:1.6}
+@media print{
+  body{background:#fff}.tabs,.filters,.legend{display:none}
+  [hidden]{display:block !important}
+  .colbody{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">대통령비서실 · 정책실 · 국가안보실</p>
+  <h1>이재명 정부 청와대 <em>인물도</em><br>2026년 11월</h1>
+  <p class="deck">정보공개청구로 확보한 2026년 11월 1일 기준 대통령비서실 직원 명단 355명에, 이후 보도로 확인된 변동을 더해 재구성했습니다. <b>비서관급(1급) 이상은 11월 26일 현재까지 갱신했고, 선임행정관 이하는 11월 1일 명단 그대로</b>입니다. 명단에 없던 최근 인사는 <b>붉은 점선</b>으로 구분했습니다. 2025년 9월·2026년 7월·2026년 11월 세 시점을 대조해 유임·이동·교체·신규·공석을 표시했습니다.</p>
+  <div class="srcbar">
+    <span><b>비서관급 이상</b> 2026년 11월 26일 현재 — 11월 1일 명단<sup>1</sup> + 이후 보도 확인 변동<sup>7–10</sup></span>
+    <span><b>선임행정관 이하</b> 2026년 11월 1일 명단<sup>1</sup></span>
+    <span><b>대조 시점</b> 2025년 9월 22일<sup>2</sup> · 2026년 7월 16일<sup>3</sup> · 2026년 11월 1일</span>
+    <span><b>원자료</b> 정보공개청구 회신 (하단 각주 참조)</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">인물도</button>
+  <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">직위별 변천</button>
+  <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">규모 변화</button>
+</nav>
+
+<div class="panelwrap">
+
+<!-- ══ PANEL 1 ══ -->
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+  <div class="legend" id="legend"></div>
+  <div class="expandbar">
+    <button type="button" id="openAll">부서별 직원 모두 펼치기</button>
+    <button type="button" id="shutAll">모두 접기</button>
+    <span>이름 옆 숫자를 누르면 그 부서 소속 선임행정관·행정관·행정요원 명단이 열립니다<sup>1</sup>. 색상 구분은 2026년 7월 대비 변동입니다.</span>
+  </div>
+
+  <div class="prez">
+    <span class="role">대통령</span>
+    <span class="who">이재명</span>
+  </div>
+  <div class="stem"></div>
+
+  <div class="cols" id="cols"></div>
+
+  <div class="note-block">
+    <b>읽을 때 유의할 점</b>
+    <ul>
+      <li><b>국가안보실</b>은 정보공개 대상에서 제외됐습니다. 대통령비서실은 정보공개법 제9조 1항 2호·5호(국가안전보장, 국가기능의 안정성)를 들어 비공개 결정했습니다. 표시된 안보실 인사는 <b>2025년 9월 기사에 실린 언론보도 기준</b>이며, 이후 변동이 반영되지 않았습니다. 인용 전 개별 확인이 필요합니다.</li>
+      <li>경호처 직원도 명단에서 제외됐습니다.</li>
+      <li>부서를 펼치면 나오는 <b>선임행정관 12명·행정관 156명·행정요원 133명</b>은 같은 정보공개 회신 자료입니다.<sup>1</sup> 선임행정관은 파란 글씨, 행정관은 검정, 행정요원은 회색으로 구분했습니다. 회신에 담당 업무가 포함되지 않아 직급과 소속 부서만 알 수 있으며, 대변인실의 ‘부대변인’ 표기는 보도로 확인해 따로 붙인 것입니다.<sup>9</sup> 전예현 부대변인은 명단에 없어 직급을 행정관으로 임시 배치했습니다.</li>
+      <li>파견 공무원과 언론에 내정으로 보도됐으나 정식 임명되지 않은 인사는 명단에 반영되지 않았습니다.</li>
+      <li>청년미래비서관실은 정보공개 다음날인 7월 16일 신설 발표된 조직으로, 회신 명단에는 없고 기사에서 별도로 추가한 것입니다.<sup>1</sup></li>
+      <li><b>이 인물도는 두 시점이 섞여 있습니다.</b> 비서관급 이상은 11월 1일 명단에 이후 보도로 확인된 변동(붉은 점선)을 더해 11월 26일 현재로 맞췄고, <b>선임행정관 이하 301명은 11월 1일 명단 그대로</b>입니다. 그 아래 직급은 임명·전보가 따로 발표되지 않아 추적할 방법이 없습니다. 예외는 대변인실의 전예현 부대변인으로, 직급이 비서관급 아래로 보이지만 보도가 있어 넣었습니다.<sup>9</sup></li>
+      <li><b>기준일은 청구 내용에 따른 것이고, 회신 문서에는 표기가 없습니다.</b> 정보공개청구는 2026년 11월 1일 기준으로 제출했으나, 붙임 「정보공개 답변서(대통령비서실 직원 명단)」는 연번·이름·부서·직급만 담고 작성 기준일을 밝히지 않았습니다. 다만 명단의 내용이 11월 1일 시점과 어긋나지 않습니다. 11월 8일 부임한 김태근 국정상황실장과 11월 9일 부임한 최인호 정무수석 대신 전임 김정우·홍익표가 올라 있고, 11월 11일 출근한 전예현 부대변인은 포함돼 있지 않습니다.<sup>7,9,10</sup> 이 문서는 11월 13일에 생산됐습니다.<sup>1</sup></li>
+      <li><b>실(室) 구분은 원문에 없습니다.</b> 11월 명단은 부서명만 적고 대통령비서실·정책실 소속을 구분하지 않아, 2026년 7월 명단의 편제를 따라 배치했습니다.<sup>1,3</sup> 특히 신설된 <b>국가전략투자보좌관실</b>은 명단 배열 순서(재정기획보좌관 바로 앞)를 근거로 정책실에 두었으나, 소속이 공식 확인된 것은 아닙니다. 언론은 이 자리를 '메가프로젝트 보좌관'으로 불렀습니다.<sup>6</sup></li>
+      <li><b>재정기획보좌실</b>은 11월 명단의 표기를 그대로 옮긴 것으로, 7월 명단에는 재정기획보좌관실로 적혀 있었습니다. 같은 조직으로 보고 대조했습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ PANEL 2 ══ -->
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+
+  <div class="flowbox postbox">
+    <h3>명단에 담기지 않은 최근 인사</h3>
+    <p class="sub">기준일(11월 1일) 이후 보도로 확인된 변동입니다. 아래 변천표에는 들어 있지 않습니다.</p>
+    <div class="postlist">
+      <div class="pl"><span class="pd">11.8</span><span class="pp">국정상황실장</span><span class="pv">김정우 → <b>김태근</b></span><span class="pn">김정우 실장 퇴직, 같은 날 김태근 자치발전비서관이 부임. 자치발전비서관 후임은 발표되지 않음<sup>10</sup></span></div>
+      <div class="pl"><span class="pd">11.9</span><span class="pp">정무수석</span><span class="pv">홍익표 → <b>최인호</b></span><span class="pn">11월 6일 홍익표 수석 사의 표명 당일 내정 발표, 9일 첫 출근·임명장 수여. 전 주택도시보증공사 사장·부산 재선 의원 출신<sup>7</sup></span></div>
+      <div class="pl"><span class="pd">11.11</span><span class="pp">부대변인</span><span class="pv"><b>전예현</b> 합류</span><span class="pn">같은 날 출근·업무 시작. 대변인단 4인 체제. 직급은 보도에 명시되지 않음<sup>9</sup></span></div>
+      <div class="pl"><span class="pd">11.23</span><span class="pp">수석대변인</span><span class="pv">강유정 → <b>공석</b></span><span class="pn">강유정 수석대변인이 문화체육관광부 장관 후보자로 지명<sup>8</sup></span></div>
+    </div>
+  </div>
+
+  <div class="flowbox">
+    <h3>청와대 안에서 옮긴 사람들</h3>
+    <p class="sub">새 얼굴이 아니라 이미 청와대 안에 있던 인물의 자리 이동·승진으로 채워진 인사입니다. 위 두 건이 2026년 7월 이후, 아래 여섯 건이 2025년 9월~2026년 7월 사이입니다.</p>
+    <div class="flow" id="flow"></div>
+  </div>
+
+  <div class="filters">
+    <input type="search" id="q" placeholder="이름·직책 검색" aria-label="이름 또는 직책 검색">
+    <span class="hint" id="cnt"></span>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th style="width:26%">직위</th><th style="width:17%">2025.09.22</th><th style="width:17%">2026.07.16</th><th style="width:19%">2026.11.01</th><th style="width:13%">구분</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+
+  <div class="note-block">
+    <b>표 보는 법</b> — 세 명단의 비서관급(1급) 이상 직위를 한 줄로 이어 붙인 것입니다. 구분은 맨 오른쪽 두 시점(2026.7 → 2026.11)의 변동을 가리킵니다.
+    <ul>
+      <li><b>부서 폐지·개편</b>으로 표시된 네 줄(국정기획비서관, 보도지원비서관, 국정과제·정책조정비서관, 비서실 직속)은 부서 이름이 바뀌거나 없어진 자리입니다. 사람이 그만뒀다는 뜻이 아니며, 권순정(국정기획→정무기획)과 김상호(보도지원→춘추관장)는 개편된 부서를 따라 옮겼습니다.</li>
+      <li><b>대변인</b> 줄은 2026년 11월 명단에서 강유정·김성완 두 비서관이 함께 배치돼 있어 두 이름을 같이 적었습니다. 두 사람의 직함 구분(수석대변인·대변인 등)은 명단에 없습니다.</li>
+      <li>이 표는 <b>정보공개 명단만</b>으로 만든 것이라, 위 ‘명단에 담기지 않은 최근 인사’ 네 건은 반영돼 있지 않습니다. 국정상황실장 줄의 김정우, 정무수석 줄의 홍익표, 대변인 줄의 강유정, 자치발전비서관 줄의 김태근이 그대로인 것은 그 때문입니다.<sup>7,8,10</sup></li>
+      <li>조성주 인사수석은 2025년 9월 시점에 내정 상태여서 당시 명단에 반영되지 않았습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══ PANEL 3 ══ -->
+<section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+  <div class="statgrid" id="stats"></div>
+  <div class="bars" id="bars"></div>
+  <div class="note-block">
+    <b>두 번의 다른 변화</b> — 2025년 9월 260명에서 2026년 7월 358명으로 98명이 늘었다가, 11월에는 355명으로 3명이 줄었습니다. 성격이 다릅니다.
+    <ul>
+      <li><b>첫 구간의 증가</b>는 조직을 채우는 과정이었습니다. 미디어오늘은 인수위원회 없이 출범한 정부라 집권 3개월 차인 2025년 9월에는 아직 직원 채용이 완료되지 않은 상태였다고 설명합니다.<sup>3</sup> 증가분은 행정관(81→158명)과 행정요원(123→137명)에 몰려 있습니다.</li>
+      <li><b>둘째 구간</b>은 총원이 거의 제자리인 가운데 윗선이 바뀌었습니다. 차관급은 수석비서관 7→8명(AI미래기획 충원), 보좌관 1→2명(국가전략투자 신설)으로 둘 늘었고, 비서관은 43→42명으로 하나 줄었습니다. 실무진은 행정관 158→156명, 행정요원 137→133명으로 소폭 감소했습니다.</li>
+    </ul>
+    세 수치 모두 국가안보실·경호처를 제외한 대통령비서실 기준입니다.
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <h4>각주 · 자료 출처</h4>
+  <ol class="fn">
+    <li>대통령비서실, 「정보공개 답변서(대통령비서실 직원 명단)」, 정보공개 결정통지서(접수번호 18004436) 붙임, 2026년 11월 13일 생산.<br>
+        — 직원 355명의 연번·이름·부서·직급. 인물도의 대통령비서실·정책실 전체와 부서별 직원 명단, 규모 변화 수치의 2026년 11월 값이 이 자료에 근거합니다. <b>2026년 11월 1일 기준</b>으로 정보공개를 청구했으며, 회신 문서 자체에는 작성 기준일 표기가 없습니다. 소속 실(室) 구분도 없어 각주 3의 2026년 7월 편제에 따라 배치했습니다.</li>
+    <li>장슬기, 「대통령실 직원 명단과 소속 부서를 공개합니다」, 『미디어오늘』, 2025년 9월 24일(2025년 9월 25일 수정).
+        <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=329048" target="_blank" rel="noopener">mediatoday.co.kr/news/articleView.html?idxno=329048</a><br>
+        — 대통령비서실 정보공개청구 회신 자료(2025년 9월 22일 공개 기준, 직원 260명). 직위별 변천표의 2025년 9월 값과 규모 변화 수치의 2025년 값, 그리고 국가안보실 인사(같은 기사에 “언론보도로 공개된” 명단으로 정리된 부분)가 이 자료에 근거합니다.</li>
+    <li>장슬기, 「이재명 정부 집권 2년차 청와대 직원 명단을 공개합니다」, 『미디어오늘』, 2026년 7월 22일.
+        <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=335959" target="_blank" rel="noopener">mediatoday.co.kr/news/articleView.html?idxno=335959</a><br>
+        — 대통령비서실 정보공개청구 회신 자료(2026년 7월 16일 기준, 직원 357명)에 7월 16일 신설 발표된 청년미래비서관실 1명을 더한 358명 명단. 직위별 변천표의 2026년 7월 값과 실(室) 편제 배치가 이 자료에 근거합니다. 국정과제비서관 김락중·해외언론비서관 이승원의 내정 사실은 조재완, 「靑 국정과제비서관 김락중·해외언론비서관 이승원 내정」, 『뉴시스』, 2026년 7월 30일
+        (<a href="https://www.newsis.com/view/NISX20260730_0003730638" target="_blank" rel="noopener">newsis.com/view/NISX20260730_0003730638</a>)에 따른 것으로, 두 사람의 임명은 각주 1의 11월 명단에서 확인됩니다.</li>
+    <li>임광현 대통령비서실장의 2026년 10월 14일 임명과 전 국세청장 경력은 2026년 10월 14일 복수 언론 보도에 따릅니다. 강훈식 전 비서실장의 사의 표명 23일 만의 교체였습니다.</li>
+    <li>하준경 정책실장·문신학 경제성장수석의 2026년 10월 1일 임명은 2026년 10월 1일 복수 언론 보도에 따릅니다. 하준경 실장은 경제성장수석에서 옮겼습니다.</li>
+    <li>국가전략투자보좌관을 ‘메가프로젝트 보좌관’으로 지칭하며 반도체·피지컬 AI·AI 데이터센터 사업의 부처 간 조율과 실행 점검을 맡을 것으로 전망한 보도는 2026년 8월 30일자입니다. 직급과 소속 실(室)은 보도에 명시되지 않았습니다.</li>
+    <li>「[프로필] 최인호 靑 신임 정무수석 내정자…‘친노·친문’ 부산 재선 의원 출신」, 『뉴스1』, 2026년 11월 6일.
+        <a href="https://www.news1.kr/politics/president/6345855" target="_blank" rel="noopener">news1.kr/politics/president/6345855</a><br>
+        — 홍익표 정무수석의 사의 표명 당일 최인호 주택도시보증공사(HUG) 사장을 후임으로 내정 발표. 부산 재선 의원, 민주당 최고위원·수석대변인, 참여정부 국내언론비서관 경력. 첫 출근과 임명장 수여는 11월 9일로, 「첫 출근 앞둔 최인호 청와대 정무수석 “소통의 공복 되겠다”」, 『경향신문』, 2026년 11월 8일
+        (<a href="https://www.khan.co.kr/article/202611081509001/" target="_blank" rel="noopener">khan.co.kr/article/202611081509001</a>)에 따릅니다. 11월 8일 보도에 따르면 9일 첫 출근과 함께 임명장을 받을 예정이었습니다. 각주 1의 명단은 11월 1일 기준이어서 전임 홍익표가 올라 있습니다.</li>
+    <li>「[속보] 문체부 장관 후보자에 강유정 靑 수석대변인」, 『노컷뉴스』, 2026년 11월 23일.
+        <a href="https://www.nocutnews.co.kr/news/6611143" target="_blank" rel="noopener">nocutnews.co.kr/news/6611143</a><br>
+        — 강유정 수석대변인이 문화체육관광부 장관 후보자로 지명되면서 수석대변인 자리가 공석이 됐습니다. 각주 1의 명단에는 대변인실 비서관으로 강유정·김성완 두 사람이 올라 있습니다.</li>
+    <li>「청와대 신임 부대변인에 전예현…대변인단 4인 체제로 보강」, 『경향신문』, 2026년 11월 11일.
+        <a href="https://www.khan.co.kr/article/202611110843001/" target="_blank" rel="noopener">khan.co.kr/article/202611110843001</a><br>
+        — 전예현 부대변인이 11월 11일 출근해 업무를 시작했으며, 이로써 대변인단이 강유정 수석대변인·김성완 대변인·안귀령 부대변인·전예현 부대변인 4인 체제가 됐다는 내용입니다. 내일신문 기자, 더불어민주연합 수석대변인, 민주연구원 부원장 등을 지냈습니다. 직급(비서관·행정관 여부)은 보도에 명시되지 않았고, 각주 1의 명단에는 포함돼 있지 않습니다.</li>
+    <li>「靑 국정상황실장 교체…김정우 퇴직·후임에 김태근 자치발전비서관」, 『폴리뉴스』, 2026년 11월 9일.
+        <a href="https://www.polinews.co.kr/news/articleView.html?idxno=748045" target="_blank" rel="noopener">polinews.co.kr/news/articleView.html?idxno=748045</a><br>
+        — 11월 8일 김정우 국정상황실장이 퇴직하고 같은 날 김태근 자치발전비서관이 후임으로 부임했습니다. 김 전 실장은 페이스북에 “이제 무거운 직책을 내려놓는다”고 적었습니다. 김태근 실장이 떠난 <b>자치발전비서관의 후임은 이 보도 시점까지 발표되지 않았습니다.</b> 각주 1의 명단은 11월 1일 기준이어서 국정상황실장에 전임 김정우가, 자치발전비서관에 김태근이 올라 있습니다.</li>
+  </ol>
+  <div class="fn-tail">
+    정보공개 회신은 모두 국가안보실과 경호처를 제외한 대통령비서실 소속만을 대상으로 합니다. 국가안보실 칸의 인사는 각주 2 기사에 “언론보도로 공개된” 명단으로 정리된 2025년 9월 시점 정보이며, <b>1년 넘게 갱신되지 않았습니다.</b> 위성락 국가안보실장의 재임은 이후 브리핑으로 확인되지만, 차장·비서관급은 변동 여부가 확인되지 않았으므로 인용 전 반드시 재확인하시기 바랍니다.<br>
+    각주 1·2·3의 회신 자료는 각각 특정 시점의 스냅숏이며, 각주 1은 2026년 11월 1일 기준으로 청구한 것입니다. 그 사이와 그 이후의 임명·전보·면직은 개별 보도로만 확인되며, 각주 4~10이 그런 경우입니다. 파견 공무원과 내정 단계 인사는 회신 명단에 반영되지 않습니다. 인물도에서 <b>붉은 점선</b>으로 표시한 자리는 정보공개 명단이 아니라 보도에 근거한 것이므로, 발령 시점과 최종 직함은 별도 확인이 필요합니다.<br>
+    문서 갱신 2026년 11월 26일.
+  </div>
+</footer>
+
+</div>
+
+<script>
+/* ── data ─────────────────────────────────────────── */
+const S = {
+  stay:{k:"stay",label:"유임",c:"var(--stay)"},
+  move:{k:"move",label:"직위 이동",c:"var(--move)"},
+  swap:{k:"swap",label:"교체",c:"var(--swap)"},
+  neo :{k:"neo", label:"신규 임명",c:"var(--new)"},
+  vac :{k:"vac", label:"공석",c:"var(--vacant)"},
+  add :{k:"add", label:"증원",c:"var(--danchong-ochre)"},
+  post:{k:"post",label:"명단 이후 변동",c:"var(--danchong-red)"},
+  gone:{k:"gone",label:"부서 폐지·개편",c:"var(--ink-3)"}
+};
+const org = [{"col":"대통령비서실","head":{"post":"대통령비서실장","name":"임광현","s":"swap","note":"10.14 임명 · 전 국세청장<sup>4</sup>"},"count":"직원 355명","units":[{"label":"수석비서관실","name":"정무수석실","head":["수석비서관","최인호","post","11.9 부임 · 전임 홍익표<sup>7</sup>"],"subs":[["정무비서관","정을호","stay",""],["자치발전비서관","(후임 미발표)","post","김태근 11.8 국정상황실장으로 이동<sup>10</sup>"],["정무기획비서관","권순정","stay",""]]},{"label":"수석비서관실","name":"홍보소통수석실","head":["수석비서관","성기홍","stay",""],"subs":[["홍보기획비서관","조한상","stay",""],["국정홍보비서관","이민주","stay",""],["수석대변인","(공석)","post","전임 강유정 · 11.23 문체부 장관 후보 지명<sup>8</sup>"],["대변인","김성완","neo",""],["해외언론비서관","이승원","swap","전임 최성아 사의<sup>3</sup>"],["춘추관장","김회승","swap",""],["디지털소통비서관","(공석)","vac","전임 김남국"]]},{"label":"수석비서관실","name":"경청통합수석실","head":["수석비서관","전성환","stay",""],"subs":[["국민경청비서관","배진교","stay",""],["국민통합비서관","허은아","stay",""],["공공갈등조정비서관","주진우","stay",""]]},{"label":"수석비서관실","name":"민정수석실","head":["수석비서관","한찬식","stay",""],"subs":[["민정비서관","전치영","stay",""],["공직기강비서관","이태형","stay",""],["법무비서관","이장형","stay",""],["사법제도비서관","박지영","stay",""],["국민안전비서관","이종원","stay",""]]},{"label":"수석비서관실","name":"인사수석실","head":["수석비서관","조성주","stay",""],"subs":[["인사비서관","김용채","stay",""],["균형인사제도비서관","채수경","stay",""]]},{"label":"비서실장 직속","name":"직속 비서관실","direct":true,"subs":[["총무비서관","윤기천","stay",""],["의전비서관","권혁기","stay",""],["제1부속비서관","김현지","stay",""],["제2부속비서관","오상호","stay",""],["연설비서관","서용민","stay",""],["국정기록비서관","(공석)","vac","전임 박선아"],["국정상황실장","김태근","post","11.8 부임 · 자치발전비서관에서 이동, 전임 김정우 퇴직<sup>10</sup>"],["관리비서관","이정도","stay",""],["청년미래비서관","김태원","stay",""]]}]},{"col":"정책실","head":{"post":"정책실장","name":"하준경","s":"move","note":"10.1 임명 · 경제성장수석에서 이동<sup>5</sup>"},"count":"수석 3 · 보좌관 2","units":[{"label":"차관급 보좌관","name":"보좌관실","direct":true,"subs":[["재정기획보좌관","류덕현","stay",""],["국가전략투자보좌관","이원주","neo","신설 · 보도명 메가프로젝트 보좌관<sup>6</sup>"]]},{"label":"정책실장 직속","name":"국정과제비서관실","direct":true,"subs":[["국정과제비서관","김락중","swap","같은 비서관실 선임행정관에서 승진"]]},{"label":"수석비서관실","name":"경제성장수석실","head":["수석비서관","문신학","swap","10.1 임명<sup>5</sup>"],"subs":[["성장경제비서관","이동진","stay",""],["산업정책비서관","윤성혁","stay",""],["국토교통비서관","(공석)","vac","전임 이성훈"],["농림축산비서관","이영수","stay",""],["중소벤처비서관","이원재","stay",""],["해양수산비서관","이현","stay",""]]},{"label":"수석비서관실","name":"사회수석실","head":["수석비서관","김경자","stay",""],"subs":[["보건복지비서관","임준","stay",""],["노동비서관","이옥남","stay",""],["교육비서관","김용련","stay",""],["문화체육비서관","이동연","stay",""],["성평등가족비서관","정정옥","stay",""]]},{"label":"수석비서관실","name":"AI미래기획수석실","head":["수석비서관","이해민","neo","공석 충원 · 전임 하정우"],"subs":[["국가AI정책비서관","김우창","stay",""],["과학기술연구비서관","이주한","stay",""],["인구정책비서관","임호근","stay",""],["기후에너지환경비서관","이유진","stay",""]]}]},{"col":"국가안보실","security":true,"head":{"post":"국가안보실장","name":"위성락","s":"stay","note":""},"count":"정보공개 제외","units":[{"label":"실장 직속","name":"국가위기관리센터","direct":true,"subs":[["센터장","김상호","stay",""]]},{"label":"제1차장","name":"제1차장실","head":["제1차장","김현종","stay",""],"subs":[["안보전략비서관","조현우","stay",""],["국방비서관","곽태신","stay",""]]},{"label":"제2차장","name":"제2차장실","head":["제2차장","임웅순","stay",""],"subs":[["외교정책비서관","최희덕","stay",""],["통일정책비서관","정대진","stay",""]]},{"label":"제3차장","name":"제3차장실","head":["제3차장","오현주","stay",""],"subs":[["경제안보비서관","송기호","stay",""],["사이버안보비서관","김소정","stay",""]]}]}];
+
+const timeline = [{"g":"대통","p":"비서실장","a":"강훈식","b":"강훈식","c":"임광현","k":"swap"},{"g":"대통","p":"경청통합수석","a":"전성환","b":"전성환","c":"전성환","k":"stay"},{"g":"대통","p":"민정수석","a":"봉욱","b":"한찬식","c":"한찬식","k":"stay"},{"g":"대통","p":"인사수석","a":"—","b":"조성주","c":"조성주","k":"stay"},{"g":"대통","p":"정무수석","a":"우상호","b":"홍익표","c":"홍익표","k":"stay"},{"g":"대통","p":"홍보소통수석","a":"이규연","b":"성기홍","c":"성기홍","k":"stay"},{"g":"대통","p":"공공갈등조정비서관","a":"—","b":"주진우","c":"주진우","k":"stay"},{"g":"대통","p":"공직기강비서관","a":"전치영","b":"이태형","c":"이태형","k":"stay"},{"g":"대통","p":"관리비서관","a":"이정도","b":"이정도","c":"이정도","k":"stay"},{"g":"대통","p":"국민경청비서관","a":"배진교","b":"배진교","c":"배진교","k":"stay"},{"g":"대통","p":"국민안전비서관","a":"—","b":"이종원","c":"이종원","k":"stay"},{"g":"대통","p":"국민통합비서관","a":"—","b":"허은아","c":"허은아","k":"stay"},{"g":"대통","p":"국정기록비서관","a":"—","b":"박선아","c":"(공석)","k":"vac"},{"g":"대통","p":"국정기획비서관","a":"권순정","b":"—","c":"—","k":"gone"},{"g":"대통","p":"국정상황실장","a":"김정우","b":"김정우","c":"김정우","k":"stay"},{"g":"대통","p":"국정홍보비서관","a":"이민주","b":"이민주","c":"이민주","k":"stay"},{"g":"대통","p":"균형인사제도비서관","a":"—","b":"채수경","c":"채수경","k":"stay"},{"g":"대통","p":"대변인","a":"강유정","b":"강유정","c":"강유정·김성완","k":"add"},{"g":"대통","p":"비서실 직속(옛 편제)","a":"강의구","b":"—","c":"—","k":"gone"},{"g":"대통","p":"디지털소통비서관","a":"김남국","b":"(공석)","c":"(공석)","k":"vac"},{"g":"대통","p":"민정비서관","a":"이태형","b":"전치영","c":"전치영","k":"stay"},{"g":"대통","p":"법무비서관","a":"이장형","b":"이장형","c":"이장형","k":"stay"},{"g":"대통","p":"보도지원비서관","a":"김상호","b":"—","c":"—","k":"gone"},{"g":"대통","p":"사법제도비서관","a":"이진국","b":"박지영","c":"박지영","k":"stay"},{"g":"대통","p":"연설비서관","a":"—","b":"서용민","c":"서용민","k":"stay"},{"g":"대통","p":"의전비서관","a":"권혁기","b":"권혁기","c":"권혁기","k":"stay"},{"g":"대통","p":"인사비서관","a":"김용채","b":"김용채","c":"김용채","k":"stay"},{"g":"대통","p":"자치발전비서관","a":"이선호","b":"김태근","c":"김태근","k":"stay"},{"g":"대통","p":"정무기획비서관","a":"—","b":"권순정","c":"권순정","k":"stay"},{"g":"대통","p":"정무비서관","a":"김병욱","b":"정을호","c":"정을호","k":"stay"},{"g":"대통","p":"제1부속비서관","a":"김남준","b":"김현지","c":"김현지","k":"stay"},{"g":"대통","p":"제2부속비서관","a":"윤기천","b":"오상호","c":"오상호","k":"stay"},{"g":"대통","p":"청년미래비서관","a":"—","b":"김태원","c":"김태원","k":"stay"},{"g":"대통","p":"총무비서관","a":"김현지","b":"윤기천","c":"윤기천","k":"stay"},{"g":"대통","p":"춘추관장","a":"—","b":"김상호","c":"김회승","k":"swap"},{"g":"대통","p":"해외언론비서관","a":"최성아","b":"최성아","c":"이승원","k":"swap"},{"g":"대통","p":"홍보기획비서관","a":"조한상","b":"조한상","c":"조한상","k":"stay"},{"g":"정책","p":"정책실장","a":"김용범","b":"김용범","c":"하준경","k":"swap"},{"g":"정책","p":"AI미래기획수석","a":"하정우","b":"(공석)","c":"이해민","k":"neo"},{"g":"정책","p":"경제성장수석","a":"하준경","b":"하준경","c":"문신학","k":"swap"},{"g":"정책","p":"국가전략투자보좌관","a":"—","b":"—","c":"이원주","k":"neo"},{"g":"정책","p":"사회수석","a":"문진영","b":"김경자","c":"김경자","k":"stay"},{"g":"정책","p":"재정기획보좌관","a":"류덕현","b":"류덕현","c":"류덕현","k":"stay"},{"g":"정책","p":"과학기술연구비서관","a":"이주한","b":"이주한","c":"이주한","k":"stay"},{"g":"정책","p":"교육비서관","a":"—","b":"김용련","c":"김용련","k":"stay"},{"g":"정책","p":"국가AI정책비서관","a":"김우창","b":"김우창","c":"김우창","k":"stay"},{"g":"정책","p":"국정과제·정책조정비서관","a":"한상익","b":"—","c":"—","k":"gone"},{"g":"정책","p":"국정과제비서관","a":"—","b":"한상익","c":"김락중","k":"swap"},{"g":"정책","p":"국토교통비서관","a":"이성훈","b":"이성훈","c":"(공석)","k":"vac"},{"g":"정책","p":"기후에너지환경비서관","a":"이유진","b":"이유진","c":"이유진","k":"stay"},{"g":"정책","p":"노동비서관","a":"이옥남","b":"이옥남","c":"이옥남","k":"stay"},{"g":"정책","p":"농림축산비서관","a":"이영수","b":"이영수","c":"이영수","k":"stay"},{"g":"정책","p":"문화체육비서관","a":"—","b":"이동연","c":"이동연","k":"stay"},{"g":"정책","p":"보건복지비서관","a":"—","b":"임준","c":"임준","k":"stay"},{"g":"정책","p":"산업정책비서관","a":"윤성혁","b":"윤성혁","c":"윤성혁","k":"stay"},{"g":"정책","p":"성장경제비서관","a":"—","b":"이동진","c":"이동진","k":"stay"},{"g":"정책","p":"성평등가족비서관","a":"정정옥","b":"정정옥","c":"정정옥","k":"stay"},{"g":"정책","p":"인구정책비서관","a":"—","b":"임호근","c":"임호근","k":"stay"},{"g":"정책","p":"중소벤처비서관","a":"—","b":"이원재","c":"이원재","k":"stay"},{"g":"정책","p":"해양수산비서관","a":"이영호","b":"이현","c":"이현","k":"stay"}];
+
+const flows = [
+ ["하준경","경제성장수석","정책실장","2026.7","2026.10<sup>5</sup>"],
+ ["김태근","자치발전비서관","국정상황실장","2026.11.01","2026.11.8<sup>10</sup>"],
+ ["김락중","국정과제비서관실 선임행정관","국정과제비서관","2026.7","2026.7.31<sup>3</sup>"],
+ ["김현지","총무비서관","제1부속비서관","2025.9","2026.7"],
+ ["윤기천","제2부속비서관","총무비서관","2025.9","2026.7"],
+ ["전치영","공직기강비서관","민정비서관","2025.9","2026.7"],
+ ["이태형","민정비서관","공직기강비서관","2025.9","2026.7"],
+ ["권순정","국정기획비서관","정무기획비서관","2025.9","2026.7"],
+ ["김상호","보도지원비서관","춘추관장","2025.9","2026.7"]
+];
+
+const ranks = [
+ ["비서실장·정책실장","장관급",2,2,2],
+ ["수석비서관","차관급",7,7,8],
+ ["보좌관","차관급",1,1,2],
+ ["비서관","1급",33,43,42],
+ ["선임행정관","2~3급",13,10,12],
+ ["행정관","3~5급",81,158,156],
+ ["행정요원","6급 이하",123,137,133]
+];
+
+/* 부서별 선임행정관 이하 직원 (2026.11.01 정보공개 회신 기준, 301명) */
+const staff = {"비서실장실":[{"n":"김명기","g":"선임행정관","m":""},{"n":"변준영","g":"행정관","m":""},{"n":"최창민","g":"행정관","m":""},{"n":"김재민","g":"행정요원","m":""},{"n":"박지훈","g":"행정요원","m":""}],"정책실장실":[{"n":"이혁희","g":"선임행정관","m":""},{"n":"황민주","g":"행정요원","m":""}],"정무수석실":[{"n":"박승민","g":"행정관","m":""},{"n":"김옥미","g":"행정요원","m":""}],"홍보소통수석실":[{"n":"최민지","g":"행정요원","m":""}],"경청통합수석실":[{"n":"이철호","g":"행정관","m":""},{"n":"김민준","g":"행정요원","m":""}],"인사수석실":[{"n":"주영민","g":"행정관","m":""},{"n":"양원선","g":"행정요원","m":""}],"재정기획보좌관실":[{"n":"이준승","g":"행정관","m":""},{"n":"윤얼","g":"행정요원","m":""}],"경제성장수석실":[{"n":"여경훈","g":"행정관","m":""}],"사회수석실":[{"n":"문정희","g":"행정관","m":""},{"n":"오성윤","g":"행정요원","m":""}],"AI미래기획수석실":[{"n":"이어진","g":"행정관","m":""},{"n":"송예인","g":"행정요원","m":""}],"총무비서관실":[{"n":"안동광","g":"선임행정관","m":""},{"n":"권상훈","g":"행정관","m":""},{"n":"김도형","g":"행정관","m":""},{"n":"김재영","g":"행정관","m":""},{"n":"박재일","g":"행정관","m":""},{"n":"오행남","g":"행정관","m":""},{"n":"전명진","g":"행정관","m":""},{"n":"정상현","g":"행정관","m":""},{"n":"정종범","g":"행정관","m":""},{"n":"조영광","g":"행정관","m":""},{"n":"채정관","g":"행정관","m":""},{"n":"황유정","g":"행정관","m":""},{"n":"강치형","g":"행정요원","m":""},{"n":"고영식","g":"행정요원","m":""},{"n":"구본자","g":"행정요원","m":""},{"n":"권숙희","g":"행정요원","m":""},{"n":"권오룡","g":"행정요원","m":""},{"n":"권현숙","g":"행정요원","m":""},{"n":"김경태","g":"행정요원","m":""},{"n":"김기삼","g":"행정요원","m":""},{"n":"김영미","g":"행정요원","m":""},{"n":"김옥순","g":"행정요원","m":""},{"n":"김유미","g":"행정요원","m":""},{"n":"김지혁","g":"행정요원","m":""},{"n":"김태현","g":"행정요원","m":""},{"n":"김태형","g":"행정요원","m":""},{"n":"나남운","g":"행정요원","m":""},{"n":"나준호","g":"행정요원","m":""},{"n":"류한익","g":"행정요원","m":""},{"n":"박대순","g":"행정요원","m":""},{"n":"박정철","g":"행정요원","m":""},{"n":"박혜윤","g":"행정요원","m":""},{"n":"백은섭","g":"행정요원","m":""},{"n":"성용성","g":"행정요원","m":""},{"n":"신철호","g":"행정요원","m":""},{"n":"우몽용","g":"행정요원","m":""},{"n":"원지성","g":"행정요원","m":""},{"n":"윤성덕","g":"행정요원","m":""},{"n":"윤정환","g":"행정요원","m":""},{"n":"이강석","g":"행정요원","m":""},{"n":"이동례","g":"행정요원","m":""},{"n":"이상민","g":"행정요원","m":""},{"n":"이승훈","g":"행정요원","m":""},{"n":"이은제","g":"행정요원","m":""},{"n":"이현빈","g":"행정요원","m":""},{"n":"임형순","g":"행정요원","m":""},{"n":"장병훈","g":"행정요원","m":""},{"n":"정수호","g":"행정요원","m":""},{"n":"정우숙","g":"행정요원","m":""},{"n":"정창희","g":"행정요원","m":""},{"n":"조무연","g":"행정요원","m":""},{"n":"조순남","g":"행정요원","m":""},{"n":"주진석","g":"행정요원","m":""},{"n":"지인관","g":"행정요원","m":""},{"n":"진종기","g":"행정요원","m":""},{"n":"최수용","g":"행정요원","m":""},{"n":"최완용","g":"행정요원","m":""},{"n":"최정윤","g":"행정요원","m":""},{"n":"최지선","g":"행정요원","m":""},{"n":"홍성호","g":"행정요원","m":""}],"의전비서관실":[{"n":"강성환","g":"행정관","m":""},{"n":"김예진","g":"행정관","m":""},{"n":"김은주","g":"행정관","m":""},{"n":"마선영","g":"행정관","m":""},{"n":"박찬호","g":"행정관","m":""},{"n":"백두산","g":"행정관","m":""},{"n":"이경수","g":"행정관","m":""},{"n":"이동훈","g":"행정관","m":""},{"n":"이정효","g":"행정관","m":""},{"n":"조현아","g":"행정관","m":""},{"n":"최민석","g":"행정요원","m":""}],"제1부속실":[{"n":"김윤","g":"행정관","m":""},{"n":"송준영","g":"행정관","m":""},{"n":"이광근","g":"행정관","m":""},{"n":"이동익","g":"행정관","m":""},{"n":"김태경","g":"행정요원","m":""},{"n":"임혜정","g":"행정요원","m":""}],"제2부속실":[{"n":"박유라","g":"행정관","m":""},{"n":"윤정훈","g":"행정관","m":""},{"n":"이윤성","g":"행정요원","m":""}],"연설비서관실":[{"n":"김경환","g":"행정관","m":""},{"n":"오경환","g":"행정관","m":""},{"n":"조윤호","g":"행정관","m":""},{"n":"박상현","g":"행정요원","m":""},{"n":"이주현","g":"행정요원","m":""}],"국정상황실":[{"n":"권오재","g":"행정관","m":""},{"n":"김미애","g":"행정관","m":""},{"n":"김성준","g":"행정관","m":""},{"n":"나채목","g":"행정관","m":""},{"n":"백주선","g":"행정관","m":""},{"n":"심정환","g":"행정관","m":""},{"n":"이승환","g":"행정관","m":""},{"n":"정지훈","g":"행정관","m":""},{"n":"최원석","g":"행정관","m":""}],"관리비서관실":[{"n":"김영신","g":"행정관","m":""},{"n":"김용태","g":"행정관","m":""},{"n":"김정훈","g":"행정관","m":""},{"n":"박종열","g":"행정관","m":""},{"n":"임영훈","g":"행정관","m":""},{"n":"김강인","g":"행정요원","m":""},{"n":"김상진","g":"행정요원","m":""},{"n":"김정민","g":"행정요원","m":""},{"n":"김진학","g":"행정요원","m":""},{"n":"나병차","g":"행정요원","m":""},{"n":"류진열","g":"행정요원","m":""},{"n":"박선규","g":"행정요원","m":""},{"n":"박인호","g":"행정요원","m":""},{"n":"박재경","g":"행정요원","m":""},{"n":"박종삼","g":"행정요원","m":""},{"n":"박종석","g":"행정요원","m":""},{"n":"박종성","g":"행정요원","m":""},{"n":"송영구","g":"행정요원","m":""},{"n":"양승복","g":"행정요원","m":""},{"n":"오경순","g":"행정요원","m":""},{"n":"이민호","g":"행정요원","m":""},{"n":"이상복","g":"행정요원","m":""},{"n":"이승구","g":"행정요원","m":""},{"n":"이영현","g":"행정요원","m":""},{"n":"이정희","g":"행정요원","m":""},{"n":"이진석","g":"행정요원","m":""},{"n":"이효선","g":"행정요원","m":""},{"n":"이효현","g":"행정요원","m":""},{"n":"임성영","g":"행정요원","m":""},{"n":"임은영","g":"행정요원","m":""},{"n":"임종훈","g":"행정요원","m":""},{"n":"장상욱","g":"행정요원","m":""},{"n":"장승필","g":"행정요원","m":""},{"n":"정우종","g":"행정요원","m":""},{"n":"정흥섭","g":"행정요원","m":""},{"n":"조동환","g":"행정요원","m":""},{"n":"조형삼","g":"행정요원","m":""},{"n":"지양훈","g":"행정요원","m":""},{"n":"최승봉","g":"행정요원","m":""},{"n":"최형섭","g":"행정요원","m":""},{"n":"한경아","g":"행정요원","m":""},{"n":"홍승일","g":"행정요원","m":""}],"청년미래비서관실":[{"n":"김미성","g":"행정관","m":""},{"n":"이주형","g":"행정관","m":""},{"n":"최지원","g":"행정관","m":""}],"정무비서관실":[{"n":"김단희","g":"행정관","m":""},{"n":"김철","g":"행정관","m":""},{"n":"박정용","g":"행정관","m":""},{"n":"신규용","g":"행정관","m":""},{"n":"양환주","g":"행정관","m":""},{"n":"정호석","g":"행정관","m":""},{"n":"이경희","g":"행정요원","m":""}],"자치발전비서관실":[{"n":"정도영","g":"선임행정관","m":""},{"n":"송정아","g":"행정관","m":""},{"n":"우서영","g":"행정관","m":""},{"n":"유명식","g":"행정관","m":""},{"n":"윤형중","g":"행정관","m":""},{"n":"이구호","g":"행정관","m":""},{"n":"정효심","g":"행정요원","m":""}],"정무기획비서관실":[{"n":"김수","g":"행정관","m":""},{"n":"박성오","g":"행정관","m":""},{"n":"염갑헌","g":"행정관","m":""},{"n":"이윤진","g":"행정관","m":""},{"n":"이주형","g":"행정관","m":""},{"n":"정재환","g":"행정관","m":""}],"홍보기획비서관실":[{"n":"김윤미","g":"선임행정관","m":""},{"n":"박규령","g":"행정관","m":""},{"n":"정선영","g":"행정관","m":""},{"n":"신윤지","g":"행정요원","m":""}],"국정홍보비서관실":[{"n":"김성환","g":"행정관","m":""},{"n":"김수철","g":"행정관","m":""},{"n":"위성환","g":"행정관","m":""},{"n":"이정엽","g":"행정관","m":""},{"n":"이희갑","g":"행정관","m":""},{"n":"최유미","g":"행정관","m":""},{"n":"권미남","g":"행정요원","m":""},{"n":"김려원","g":"행정요원","m":""},{"n":"방아현","g":"행정요원","m":""},{"n":"이형준","g":"행정요원","m":""},{"n":"최지언","g":"행정요원","m":""}],"대변인실":[{"n":"안귀령","g":"행정관","m":"부대변인"},{"n":"전예현","g":"행정관","m":"부대변인 · 11.11 합류, 명단 미포함"},{"n":"방문주","g":"행정관","m":""},{"n":"안준영","g":"행정관","m":""},{"n":"이윤정","g":"행정관","m":""},{"n":"이정훈","g":"행정관","m":""},{"n":"이시원","g":"행정요원","m":""}],"해외언론비서관실":[{"n":"임종우","g":"행정관","m":""},{"n":"박오름","g":"행정요원","m":""}],"춘추관장실":[{"n":"강태중","g":"선임행정관","m":""},{"n":"오상수","g":"행정관","m":""},{"n":"이규","g":"행정관","m":""},{"n":"이두섭","g":"행정관","m":""},{"n":"이용호","g":"행정관","m":""},{"n":"김선영","g":"행정요원","m":""},{"n":"김혜윰","g":"행정요원","m":""},{"n":"박지연","g":"행정요원","m":""}],"국민경청비서관실":[{"n":"고유기","g":"행정관","m":""},{"n":"윤은정","g":"행정관","m":""},{"n":"황보대혁","g":"행정관","m":""},{"n":"이승우","g":"행정요원","m":""}],"국민통합비서관실":[{"n":"김영환","g":"행정관","m":""},{"n":"이선영","g":"행정관","m":""},{"n":"조영민","g":"행정관","m":""},{"n":"조우경","g":"행정관","m":""},{"n":"박민석","g":"행정요원","m":""}],"공공갈등조정비서관실":[{"n":"박지호","g":"행정관","m":""},{"n":"이승학","g":"행정관","m":""},{"n":"최현","g":"행정관","m":""},{"n":"최현민","g":"행정관","m":""},{"n":"김문경","g":"행정요원","m":""}],"균형인사제도비서관실":[{"n":"변영태","g":"행정관","m":""},{"n":"유영민","g":"행정관","m":""}],"국정과제비서관실":[{"n":"김영석","g":"행정관","m":""},{"n":"심규진","g":"행정관","m":""},{"n":"최지용","g":"행정관","m":""},{"n":"박순희","g":"행정요원","m":""}],"성장경제비서관실":[{"n":"홍민석","g":"선임행정관","m":""},{"n":"범진완","g":"행정관","m":""},{"n":"전수한","g":"행정관","m":""},{"n":"전영재","g":"행정관","m":""},{"n":"최완","g":"행정관","m":""},{"n":"김인희","g":"행정요원","m":""}],"산업정책비서관실":[{"n":"김연순","g":"행정관","m":""},{"n":"김형석","g":"행정관","m":""},{"n":"성시내","g":"행정관","m":""},{"n":"이정주","g":"행정관","m":""},{"n":"이창훈","g":"행정관","m":""}],"농림축산비서관실":[{"n":"김상현","g":"행정관","m":""},{"n":"김형식","g":"행정관","m":""}],"중소벤처비서관실":[{"n":"김성수","g":"행정관","m":""},{"n":"김성일","g":"행정관","m":""},{"n":"이형철","g":"행정관","m":""},{"n":"정강은","g":"행정관","m":""},{"n":"채보건","g":"행정요원","m":""}],"보건복지비서관실":[{"n":"장은섭","g":"선임행정관","m":""},{"n":"권민정","g":"행정관","m":""},{"n":"유미라","g":"행정관","m":""},{"n":"이동우","g":"행정관","m":""},{"n":"이백휴","g":"행정관","m":""},{"n":"김미래","g":"행정요원","m":""}],"노동비서관실":[{"n":"양현수","g":"선임행정관","m":""},{"n":"김희서","g":"행정관","m":""},{"n":"이다정","g":"행정요원","m":""}],"교육비서관실":[{"n":"곽민욱","g":"행정관","m":""},{"n":"송경원","g":"행정관","m":""},{"n":"임소희","g":"행정관","m":""},{"n":"하진혜","g":"행정관","m":""}],"문화체육비서관실":[{"n":"이상훈","g":"행정관","m":""},{"n":"차진영","g":"행정관","m":""}],"성평등가족비서관실":[{"n":"김영지","g":"행정관","m":""},{"n":"박보람","g":"행정관","m":""}],"국가AI정책비서관실":[{"n":"김남철","g":"선임행정관","m":""},{"n":"이상국","g":"행정관","m":""},{"n":"정순길","g":"행정관","m":""},{"n":"조아라","g":"행정관","m":""}],"과학기술연구비서관실":[{"n":"권기석","g":"선임행정관","m":""},{"n":"송완호","g":"행정관","m":""},{"n":"신동주","g":"행정관","m":""}],"인구정책비서관실":[{"n":"고병현","g":"행정관","m":""},{"n":"김영임","g":"행정관","m":""},{"n":"이영경","g":"행정관","m":""}],"기후에너지환경비서관실":[{"n":"김정환","g":"선임행정관","m":""},{"n":"김현철","g":"행정관","m":""},{"n":"이진우","g":"행정관","m":""}],"디지털소통비서관실":[{"n":"김정섭","g":"행정관","m":""},{"n":"배수용","g":"행정관","m":""},{"n":"주은정","g":"행정관","m":""},{"n":"최재영","g":"행정관","m":""},{"n":"추찬호","g":"행정관","m":""},{"n":"김성훈","g":"행정요원","m":""},{"n":"김수인","g":"행정요원","m":""},{"n":"박재연","g":"행정요원","m":""},{"n":"이가은","g":"행정요원","m":""},{"n":"정승원","g":"행정요원","m":""}],"국정기록비서관실":[{"n":"박근화","g":"행정관","m":""},{"n":"김혜림","g":"행정요원","m":""},{"n":"박가연","g":"행정요원","m":""},{"n":"정선희","g":"행정요원","m":""},{"n":"진현정","g":"행정요원","m":""}],"대통령비서실 기타":[{"n":"성세운","g":"행정관","m":""},{"n":"이은빈","g":"행정관","m":""},{"n":"이종혁","g":"행정요원","m":""},{"n":"정언주","g":"행정요원","m":""}],"국토교통비서관실":[{"n":"전인재","g":"행정관","m":""},{"n":"정경인","g":"행정관","m":""},{"n":"허성일","g":"행정관","m":""}]};
+
+/* 직위명 → 부서명 */
+const DEPT = {"수석대변인":"대변인실","대변인":"대변인실","춘추관장":"춘추관장실","국정상황실장":"국정상황실",
+  "제1부속비서관":"제1부속실","제2부속비서관":"제2부속실","재정기획보좌관":"재정기획보좌관실",
+  "국가전략투자보좌관":"국가전략투자보좌관실"};
+function deptOf(post, unitName){
+  if(DEPT[post]) return DEPT[post];
+  if(post==="수석비서관") return unitName;
+  if(post==="대통령비서실장") return "비서실장실";
+  if(post==="국가전략투자보좌관") return "국가전략투자보좌관실";
+  if(post==="정책실장") return "정책실장실";
+  if(/비서관$/.test(post)) return post+"실";
+  return null;
+}
+const GCLASS={"선임행정관":"senior","행정관":"aide","행정요원":"support"};
+function staffBox(dept){
+  const list=staff[dept]; if(!list||!list.length) return "";
+  const groups=["선임행정관","행정관","행정요원"];
+  return `<div class="staffbox" data-for="${dept}" hidden>`+groups.map(g=>{
+    const m=list.filter(x=>x.g===g); if(!m.length) return "";
+    return `<div class="sgrp"><span class="gl">${g}</span><span class="names">`+
+      m.map(x=>`<span class="sn ${GCLASS[g]}">${x.n}${x.m?`<em>${x.m}</em>`:""}</span>`).join("")+
+      `</span></div>`;
+  }).join("")+`</div>`;
+}
+
+/* ── render: org ──────────────────────────────────── */
+const tally = {stay:0,move:0,swap:0,neo:0,vac:0,add:0,gone:0,post:0};
+org.forEach(c=>{
+  if(c.security) return;
+  if(c.head) tally[c.head.s]++;
+  c.units.forEach(u=>{ if(u.head) tally[u.head[2]]++; u.subs.forEach(s=>tally[s[2]]++); });
+});
+
+document.getElementById("legend").innerHTML = Object.values(S).filter(v=>tally[v.k]).map(v=>
+  `<button class="key" data-k="${v.k}" aria-pressed="true"><i style="background:${v.c}"></i>${v.label}<span class="n">${tally[v.k]}</span></button>`).join("");
+
+const row=(post,name,s,note,unitName)=>{
+  const dept=deptOf(post,unitName);
+  const list=(dept&&staff[dept])||null;
+  return `<div class="rowwrap"><div class="row ${(s==='vac'||String(name).startsWith('(공석'))?'is-vacant':''} ${list?'clickable':''}" data-k="${s}" ${list?`data-dept="${dept}" tabindex="0" role="button" aria-expanded="false"`:""}>
+  <span class="dot" style="background:${S[s].c}"></span>
+  <span class="post">${post}${note?`<span class="note">${note}</span>`:""}</span>
+  <span class="name">${name}</span>
+  ${list?`<span class="cnt">${list.length}</span><span class="caret">▶</span>`:""}
+  </div>${list?staffBox(dept):""}</div>`;
+};
+
+document.getElementById("cols").innerHTML = org.map(c=>`
+ <div class="col">
+  <div class="colhead${c.security?" security":""}"><span class="t">${c.col}</span><span class="c">${c.count}</span></div>
+  <div class="colbody">
+    <div class="unit"><div class="uh" style="border-left-color:var(--tile)">
+      <span><span class="ul">${c.head.post}</span><span class="un">${c.head.name}</span></span></div>
+      ${(()=>{const d=deptOf(c.head.post,"");const l=d&&staff[d];return l?
+        `<div class="subs"><div class="rowwrap"><div class="row clickable" data-k="${c.head.s}" data-dept="${d}" tabindex="0" role="button" aria-expanded="false">
+          <span class="dot" style="background:${S[c.head.s].c}"></span>
+          <span class="post">${d} 소속 직원</span>
+          <span class="cnt">${l.length}</span><span class="caret">▶</span>
+        </div>${staffBox(d)}</div></div>`:""})()}</div>
+    ${c.units.map(u=>`
+     <div class="unit ${u.direct?"direct":""} ${u.vacanthead?"vacanthead":""}">
+       <div class="uh">
+         <span><span class="ul">${u.label}</span><span class="un">${u.name}${u.head?`<small>${u.head[1]}</small>`:""}</span></span>
+       </div>
+       <div class="subs">
+         ${u.head?row(u.head[0],u.head[1],u.head[2],u.head[3],u.name):""}
+         ${u.subs.map(s=>row(s[0],s[1],s[2],s[3],u.name)).join("")}
+       </div>
+     </div>`).join("")}
+  </div>
+ </div>`).join("");
+
+function toggleRow(r,force){
+  const box=r.parentElement.querySelector(".staffbox"); if(!box) return;
+  const open = force===undefined ? box.hidden : force;
+  box.hidden=!open; r.classList.toggle("open",open); r.setAttribute("aria-expanded",open);
+}
+document.getElementById("cols").addEventListener("click",e=>{
+  const r=e.target.closest(".row.clickable"); if(r) toggleRow(r);
+});
+document.getElementById("cols").addEventListener("keydown",e=>{
+  if(e.key!=="Enter"&&e.key!==" ") return;
+  const r=e.target.closest(".row.clickable"); if(r){ e.preventDefault(); toggleRow(r); }
+});
+document.getElementById("openAll").addEventListener("click",()=>
+  document.querySelectorAll(".row.clickable").forEach(r=>toggleRow(r,true)));
+document.getElementById("shutAll").addEventListener("click",()=>
+  document.querySelectorAll(".row.clickable").forEach(r=>toggleRow(r,false)));
+
+document.getElementById("legend").addEventListener("click",e=>{
+  const b=e.target.closest(".key"); if(!b) return;
+  const on = b.getAttribute("aria-pressed")==="true";
+  b.setAttribute("aria-pressed", on?"false":"true");
+  const active=[...document.querySelectorAll('.key[aria-pressed="true"]')].map(x=>x.dataset.k);
+  document.querySelectorAll(".row").forEach(r=>{
+    const on=active.includes(r.dataset.k);
+    const wrap=r.closest(".rowwrap")||r;
+    wrap.hidden=!on;
+    if(!on) toggleRow(r,false);
+  });
+});
+
+/* ── render: flow ─────────────────────────────────── */
+document.getElementById("flow").innerHTML = flows.map(f=>`
+ <div class="fl">
+   <div class="box"><div class="p">${f[3]||"2025.9"}</div><div class="n">${f[1]}</div></div>
+   <div class="arrow"><span class="who">${f[0]}</span></div>
+   <div class="box to"><div class="p">${f[4]||"2026.7"}</div><div class="n">${f[2]}</div></div>
+ </div>`).join("");
+
+/* ── render: table ────────────────────────────────── */
+const tb=document.getElementById("tb"), cnt=document.getElementById("cnt");
+const KLAB={stay:"유임",swap:"교체",neo:"신설·충원",vac:"공석",add:"증원",gone:"부서 폐지·개편"};
+function draw(q=""){
+  const t=q.trim();
+  const rows=timeline.filter(r=>!t||[r.p,r.a,r.b,r.c,KLAB[r.k]].join(" ").includes(t));
+  tb.innerHTML=rows.map(r=>`<tr class="${r.k==='gone'?'is-gone':''}">
+    <td class="b">${r.p}<span class="gtag">${r.g}</span></td>
+    <td>${r.a}</td><td>${r.b}</td><td class="b">${r.c}</td>
+    <td><span class="chg" style="background:${S[r.k].c}">${KLAB[r.k]}</span></td></tr>`).join("");
+  cnt.textContent=`${rows.length}개 직위${t?` (전체 ${timeline.length})`:""} · 구분은 2026.7 대비 변동`;
+}
+draw();
+document.getElementById("q").addEventListener("input",e=>draw(e.target.value));
+
+/* ── render: stats ────────────────────────────────── */
+const cc = k => timeline.filter(r=>r.k===k).length;
+document.getElementById("stats").innerHTML=`
+ <div class="stat"><div class="lab">대통령비서실 총원</div><div class="big">355<span class="delta">−3</span></div><div class="foot">2025.9 260명 → 2026.7 358명 → 2026.11 355명. 국가안보실·경호처 제외</div></div>
+ <div class="stat"><div class="lab">차관급</div><div class="big">10<span class="delta">+2</span></div><div class="foot">수석비서관 8명(AI미래기획 충원) · 보좌관 2명(국가전략투자 신설)</div></div>
+ <div class="stat"><div class="lab">7월 자리를 지킨 사람</div><div class="big">${cc("stay")}</div><div class="foot">대조한 ${timeline.filter(r=>r.k!=="gone").length}개 현존 직위 중. 교체 ${cc("swap")} · 신설·충원 ${cc("neo")} · 증원 ${cc("add")}</div></div>
+ <div class="stat"><div class="lab">비서관급 공석</div><div class="big">5</div><div class="foot">디지털소통 · 국정기록 · 국토교통 · 수석대변인(11.23 이후) · 자치발전(11.8 이후 후임 미발표)</div></div>`;
+
+document.getElementById("bars").innerHTML = `<div style="font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--ink-3);margin-bottom:14px">직급별 인원 · 세 시점</div>`+
+ ranks.map(r=>{
+  const max=160;
+  return `<div class="bar"><div class="bl">${r[0]}<small>${r[1]}</small></div>
+   <div class="track">
+     <div class="b t1" style="width:${Math.max(r[2]/max*100,4)}%">${r[2]}</div>
+     <div class="b t2" style="width:${Math.max(r[3]/max*100,4)}%">${r[3]}</div>
+     <div class="b t3" style="width:${Math.max(r[4]/max*100,4)}%">${r[4]}</div>
+   </div></div>`;
+ }).join("")+`<div class="barkey"><span><i class="t1"></i>2025.09.22</span><span><i class="t2"></i>2026.07.16</span><span><i class="t3"></i>2026.11.01</span></div>`;
+
+/* ── tabs ─────────────────────────────────────────── */
+const tabs=[...document.querySelectorAll(".tab")];
+tabs.forEach(t=>t.addEventListener("click",()=>{
+  tabs.forEach(x=>{
+    const on=x===t;
+    x.setAttribute("aria-selected",on?"true":"false");
+    document.getElementById(x.getAttribute("aria-controls")).hidden=!on;
+  });
+}));
+</script>
+</body>
+</html>
