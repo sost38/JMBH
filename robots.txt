@@ -1,0 +1,25 @@
+# 검색엔진 색인을 원하지 않는 사이트입니다.
+#
+# index.html 은 <meta name="robots" content="noindex"> 로 처리했습니다.
+# 메타 태그는 크롤러가 페이지를 '읽어야' 보이므로, 여기서 막지 않습니다.
+# (robots.txt 로 차단하면 크롤러가 noindex 태그를 못 봐서 오히려 역효과)
+#
+# 반면 CSV 는 메타 태그를 넣을 수 없어 크롤링 자체를 막습니다.
+
+User-agent: *
+Disallow: /data/
+Disallow: /tools/
+
+# 생성형 AI 학습 크롤러
+User-agent: GPTBot
+Disallow: /
+User-agent: ClaudeBot
+Disallow: /
+User-agent: CCBot
+Disallow: /
+User-agent: Google-Extended
+Disallow: /
+User-agent: PerplexityBot
+Disallow: /
+User-agent: Bytespider
+Disallow: /
