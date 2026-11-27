@@ -167,26 +167,6 @@ nav.tabs{display:flex;gap:2px;margin:0 0 24px;flex-wrap:wrap}
 .pl .pn{grid-column:3;font-size:11.5px;color:var(--ink-3);line-height:1.5}
 @media(max-width:700px){.pl .pn{margin-top:2px}}
 .flowbox p.sub{margin:0 0 18px;font-size:13px;color:var(--ink-3)}
-.flow{display:flex;flex-direction:column;gap:14px}
-.fl{display:grid;grid-template-columns:1fr 68px 1fr;align-items:center;gap:0}
-@media(max-width:620px){.fl{grid-template-columns:1fr;gap:4px}.fl .arrow{transform:rotate(90deg);height:26px}}
-.fl .box{
-  border:1px solid var(--rule);border-radius:6px;padding:9px 12px;background:#fbfcfc;
-}
-.fl .box.to{border-color:var(--danchong-blue);background:#f4f7fd}
-.fl .box .p{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.04em}
-.fl .box .n{font-size:14.5px;font-weight:800}
-.fl .arrow{position:relative;height:2px;background:var(--danchong-blue);opacity:.5}
-.fl .arrow::after{
-  content:"";position:absolute;right:0;top:50%;width:8px;height:8px;
-  border-top:2px solid var(--danchong-blue);border-right:2px solid var(--danchong-blue);
-  transform:translate(0,-50%) rotate(45deg);opacity:1;
-}
-.fl .who{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  background:var(--card);padding:0 5px;font-size:12px;font-weight:800;color:var(--danchong-blue);white-space:nowrap;
-}
-
 /* ── table ──────────────────────────────── */
 .tablewrap{background:var(--card);border:1px solid var(--rule);border-radius:9px;overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -334,12 +314,6 @@ ol.fn a:hover{border-color:var(--tile)}
     </div>
   </div>
 
-  <div class="flowbox">
-    <h3>청와대 안에서 옮긴 사람들</h3>
-    <p class="sub">새 얼굴이 아니라 이미 청와대 안에 있던 인물의 자리 이동·승진으로 채워진 인사입니다. 위 두 건이 2026년 7월 이후, 아래 여섯 건이 2025년 9월~2026년 7월 사이입니다.</p>
-    <div class="flow" id="flow"></div>
-  </div>
-
   <div class="filters">
     <input type="search" id="q" placeholder="이름·직책 검색" aria-label="이름 또는 직책 검색">
     <span class="hint" id="cnt"></span>
@@ -459,17 +433,6 @@ const org = [{"col":"대통령비서실","head":{"post":"대통령비서실장",
 
 const timeline = [{"g":"대통","p":"비서실장","a":"강훈식","b":"강훈식","c":"임광현","k":"swap"},{"g":"대통","p":"경청통합수석","a":"전성환","b":"전성환","c":"전성환","k":"stay"},{"g":"대통","p":"민정수석","a":"봉욱","b":"한찬식","c":"한찬식","k":"stay"},{"g":"대통","p":"인사수석","a":"—","b":"조성주","c":"조성주","k":"stay"},{"g":"대통","p":"정무수석","a":"우상호","b":"홍익표","c":"홍익표","k":"stay"},{"g":"대통","p":"홍보소통수석","a":"이규연","b":"성기홍","c":"성기홍","k":"stay"},{"g":"대통","p":"공공갈등조정비서관","a":"—","b":"주진우","c":"주진우","k":"stay"},{"g":"대통","p":"공직기강비서관","a":"전치영","b":"이태형","c":"이태형","k":"stay"},{"g":"대통","p":"관리비서관","a":"이정도","b":"이정도","c":"이정도","k":"stay"},{"g":"대통","p":"국민경청비서관","a":"배진교","b":"배진교","c":"배진교","k":"stay"},{"g":"대통","p":"국민안전비서관","a":"—","b":"이종원","c":"이종원","k":"stay"},{"g":"대통","p":"국민통합비서관","a":"—","b":"허은아","c":"허은아","k":"stay"},{"g":"대통","p":"국정기록비서관","a":"—","b":"박선아","c":"(공석)","k":"vac"},{"g":"대통","p":"국정기획비서관","a":"권순정","b":"—","c":"—","k":"gone"},{"g":"대통","p":"국정상황실장","a":"김정우","b":"김정우","c":"김정우","k":"stay"},{"g":"대통","p":"국정홍보비서관","a":"이민주","b":"이민주","c":"이민주","k":"stay"},{"g":"대통","p":"균형인사제도비서관","a":"—","b":"채수경","c":"채수경","k":"stay"},{"g":"대통","p":"대변인","a":"강유정","b":"강유정","c":"강유정·김성완","k":"add"},{"g":"대통","p":"비서실 직속(옛 편제)","a":"강의구","b":"—","c":"—","k":"gone"},{"g":"대통","p":"디지털소통비서관","a":"김남국","b":"(공석)","c":"(공석)","k":"vac"},{"g":"대통","p":"민정비서관","a":"이태형","b":"전치영","c":"전치영","k":"stay"},{"g":"대통","p":"법무비서관","a":"이장형","b":"이장형","c":"이장형","k":"stay"},{"g":"대통","p":"보도지원비서관","a":"김상호","b":"—","c":"—","k":"gone"},{"g":"대통","p":"사법제도비서관","a":"이진국","b":"박지영","c":"박지영","k":"stay"},{"g":"대통","p":"연설비서관","a":"—","b":"서용민","c":"서용민","k":"stay"},{"g":"대통","p":"의전비서관","a":"권혁기","b":"권혁기","c":"권혁기","k":"stay"},{"g":"대통","p":"인사비서관","a":"김용채","b":"김용채","c":"김용채","k":"stay"},{"g":"대통","p":"자치발전비서관","a":"이선호","b":"김태근","c":"김태근","k":"stay"},{"g":"대통","p":"정무기획비서관","a":"—","b":"권순정","c":"권순정","k":"stay"},{"g":"대통","p":"정무비서관","a":"김병욱","b":"정을호","c":"정을호","k":"stay"},{"g":"대통","p":"제1부속비서관","a":"김남준","b":"김현지","c":"김현지","k":"stay"},{"g":"대통","p":"제2부속비서관","a":"윤기천","b":"오상호","c":"오상호","k":"stay"},{"g":"대통","p":"청년미래비서관","a":"—","b":"김태원","c":"김태원","k":"stay"},{"g":"대통","p":"총무비서관","a":"김현지","b":"윤기천","c":"윤기천","k":"stay"},{"g":"대통","p":"춘추관장","a":"—","b":"김상호","c":"김회승","k":"swap"},{"g":"대통","p":"해외언론비서관","a":"최성아","b":"최성아","c":"이승원","k":"swap"},{"g":"대통","p":"홍보기획비서관","a":"조한상","b":"조한상","c":"조한상","k":"stay"},{"g":"정책","p":"정책실장","a":"김용범","b":"김용범","c":"하준경","k":"swap"},{"g":"정책","p":"AI미래기획수석","a":"하정우","b":"(공석)","c":"이해민","k":"neo"},{"g":"정책","p":"경제성장수석","a":"하준경","b":"하준경","c":"문신학","k":"swap"},{"g":"정책","p":"국가전략투자보좌관","a":"—","b":"—","c":"이원주","k":"neo"},{"g":"정책","p":"사회수석","a":"문진영","b":"김경자","c":"김경자","k":"stay"},{"g":"정책","p":"재정기획보좌관","a":"류덕현","b":"류덕현","c":"류덕현","k":"stay"},{"g":"정책","p":"과학기술연구비서관","a":"이주한","b":"이주한","c":"이주한","k":"stay"},{"g":"정책","p":"교육비서관","a":"—","b":"김용련","c":"김용련","k":"stay"},{"g":"정책","p":"국가AI정책비서관","a":"김우창","b":"김우창","c":"김우창","k":"stay"},{"g":"정책","p":"국정과제·정책조정비서관","a":"한상익","b":"—","c":"—","k":"gone"},{"g":"정책","p":"국정과제비서관","a":"—","b":"한상익","c":"김락중","k":"swap"},{"g":"정책","p":"국토교통비서관","a":"이성훈","b":"이성훈","c":"(공석)","k":"vac"},{"g":"정책","p":"기후에너지환경비서관","a":"이유진","b":"이유진","c":"이유진","k":"stay"},{"g":"정책","p":"노동비서관","a":"이옥남","b":"이옥남","c":"이옥남","k":"stay"},{"g":"정책","p":"농림축산비서관","a":"이영수","b":"이영수","c":"이영수","k":"stay"},{"g":"정책","p":"문화체육비서관","a":"—","b":"이동연","c":"이동연","k":"stay"},{"g":"정책","p":"보건복지비서관","a":"—","b":"임준","c":"임준","k":"stay"},{"g":"정책","p":"산업정책비서관","a":"윤성혁","b":"윤성혁","c":"윤성혁","k":"stay"},{"g":"정책","p":"성장경제비서관","a":"—","b":"이동진","c":"이동진","k":"stay"},{"g":"정책","p":"성평등가족비서관","a":"정정옥","b":"정정옥","c":"정정옥","k":"stay"},{"g":"정책","p":"인구정책비서관","a":"—","b":"임호근","c":"임호근","k":"stay"},{"g":"정책","p":"중소벤처비서관","a":"—","b":"이원재","c":"이원재","k":"stay"},{"g":"정책","p":"해양수산비서관","a":"이영호","b":"이현","c":"이현","k":"stay"}];
 
-const flows = [
- ["하준경","경제성장수석","정책실장","2026.7","2026.10<sup>5</sup>"],
- ["김태근","자치발전비서관","국정상황실장","2026.11.01","2026.11.8<sup>10</sup>"],
- ["김락중","국정과제비서관실 선임행정관","국정과제비서관","2026.7","2026.7.31<sup>3</sup>"],
- ["김현지","총무비서관","제1부속비서관","2025.9","2026.7"],
- ["윤기천","제2부속비서관","총무비서관","2025.9","2026.7"],
- ["전치영","공직기강비서관","민정비서관","2025.9","2026.7"],
- ["이태형","민정비서관","공직기강비서관","2025.9","2026.7"],
- ["권순정","국정기획비서관","정무기획비서관","2025.9","2026.7"],
- ["김상호","보도지원비서관","춘추관장","2025.9","2026.7"]
-];
 
 const ranks = [
  ["비서실장·정책실장","",2,2,2],
@@ -586,13 +549,6 @@ document.getElementById("legend").addEventListener("click",e=>{
   });
 });
 
-/* ── render: flow ─────────────────────────────────── */
-document.getElementById("flow").innerHTML = flows.map(f=>`
- <div class="fl">
-   <div class="box"><div class="p">${f[3]||"2025.9"}</div><div class="n">${f[1]}</div></div>
-   <div class="arrow"><span class="who">${f[0]}</span></div>
-   <div class="box to"><div class="p">${f[4]||"2026.7"}</div><div class="n">${f[2]}</div></div>
- </div>`).join("");
 
 /* ── render: table ────────────────────────────────── */
 const tb=document.getElementById("tb"), cnt=document.getElementById("cnt");
