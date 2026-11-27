@@ -1,3 +1,7 @@
 tools/out/
 __pycache__/
 .DS_Store
+
+# 재산공개 관보 원본 PDF — 개인 재산 내역이 담겨 있어 저장소에 올리지 않는다.
+# 추출된 소속·직위·성명만 data/gazette_cheongwadae.csv 로 공개한다.
+tools/raw/관보/
