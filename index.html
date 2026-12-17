@@ -223,8 +223,11 @@ sup{font-size:9.5px;font-weight:700;color:var(--danchong-red);vertical-align:sup
 footer{margin-top:46px;padding-top:20px;border-top:2px solid var(--tile)}
 footer h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--tile)}
 ol.fn{margin:0;padding:0;list-style:none;counter-reset:fn;font-size:12.5px;color:var(--ink-2);line-height:1.65}
-ol.fn li{counter-increment:fn;padding-left:26px;position:relative;margin-bottom:9px}
-ol.fn li::before{content:counter(fn);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--tile);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.fn>li{counter-increment:fn;padding-left:26px;position:relative;margin-bottom:11px}
+ol.fn>li::before{content:counter(fn);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--tile);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.fn ul{margin:6px 0 0;padding:0;list-style:none}
+ol.fn ul li{padding-left:11px;position:relative;margin-bottom:3px;color:var(--ink-3)}
+ol.fn ul li::before{content:"·";position:absolute;left:2px;color:var(--ink-3)}
 ol.fn a{color:var(--tile);text-decoration:none;border-bottom:1px solid var(--rule);word-break:break-all}
 ol.fn a:hover{border-color:var(--tile)}
 .fn-tail{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--ink-3);line-height:1.6}
@@ -349,38 +352,34 @@ ol.fn a:hover{border-color:var(--tile)}
 <footer>
   <h4>각주 · 자료 출처</h4>
   <ol class="fn">
-    <li><b>대통령비서실 직원 명단</b> — 대통령비서실, 「정보공개 답변서(대통령비서실 직원 명단)」, 정보공개 결정통지서(접수번호 18004436) 붙임, 2026년 11월 13일 생산. <b>청구 기준일 2026년 11월 1일</b>, 직원 355명.<br>
-        인물도의 부서·직위·성명이 모두 이 자료에 근거합니다. 회신 문서 자체에는 작성 기준일도, 소속 실(室) 구분도 적혀 있지 않습니다. 실 구분은 각주 3의 7월 편제를 따랐습니다.</li>
-    <li><b>공직자 재산공개 관보</b> — 정부공직자윤리위원회 공고 제2026-11호(2026년 10월 23일)·제2026-12호(2026년 11월 20일) 「재산공개목록(수시)」 및 2026년 3월 정기 재산변동 공개.<br>
-        재산공개 대상 공직자의 소속·직위·성명이 신규·승진·퇴직 구분과 함께 실려, 명단을 교차검증하는 1차 사료로 썼습니다. 정보공개에서 빠지는 국가안보실도 포함됩니다. 공개된 재산 내역은 쓰지 않았습니다.</li>
-    <li>장슬기, 「이재명 정부 집권 2년차 청와대 직원 명단을 공개합니다」, 『미디어오늘』, 2026년 7월 22일.
-        <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=335959" target="_blank" rel="noopener">mediatoday.co.kr/news/articleView.html?idxno=335959</a> — 2026년 7월 16일 기준 358명.</li>
-    <li>장슬기, 「대통령실 직원 명단과 소속 부서를 공개합니다」, 『미디어오늘』, 2025년 9월 24일.
-        <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=329048" target="_blank" rel="noopener">mediatoday.co.kr/news/articleView.html?idxno=329048</a> — 2025년 9월 22일 기준 260명.</li>
-    <li><b>기준일 전후의 개별 인사 보도</b> — 붉은 점선으로 표시한 자리와, 명단에 담겼으나 임명 시점이 필요한 자리의 근거입니다. 모두 임명·사직 시점의 보도이며, 그 뒤의 변동은 확인되지 않았습니다.
-        <ul>
-          <li>임광현 비서실장(10.14)·하준경 정책실장·문신학 경제성장수석(10.1)·이원주 국가전략투자보좌관 — 2026년 10월 복수 언론 보도.</li>
-          <li>김휘강 사이버안보비서관(9.1 근무 시작) — 『바이라인네트워크』 2026.8.31 (<a href="https://byline.network/2026/08/31-336/" target="_blank" rel="noopener">byline.network/2026/08/31-336</a>). 각주 2의 관보로도 확인.</li>
-          <li>이지수 국가AI정책비서관(11.2) — 『파이낸셜뉴스』 2026.11.2 (<a href="https://www.fnnews.com/news/202611021655267019" target="_blank" rel="noopener">fnnews.com/news/202611021655267019</a>).</li>
-          <li>김태근 국정상황실장(11.8, 자치발전비서관에서 이동) — 『폴리뉴스』 2026.11.9 (<a href="https://www.polinews.co.kr/news/articleView.html?idxno=748045" target="_blank" rel="noopener">polinews.co.kr/news/articleView.html?idxno=748045</a>).</li>
-          <li>최인호 정무수석(11.9 부임) — 『뉴스1』 2026.11.6 (<a href="https://www.news1.kr/politics/president/6345855" target="_blank" rel="noopener">news1.kr/politics/president/6345855</a>), 『경향신문』 2026.11.8.</li>
-          <li>전예현 부대변인(11.11) — 『경향신문』 2026.11.11 (<a href="https://www.khan.co.kr/article/202611110843001/" target="_blank" rel="noopener">khan.co.kr/article/202611110843001</a>). 직급은 보도에 없어 행정관으로 임시 배치했습니다.</li>
-          <li>김성재 국민안전비서관(11.16 출근) — 『뉴스1』 2026.11.15 (<a href="https://www.news1.kr/politics/president/6354563" target="_blank" rel="noopener">news1.kr/politics/president/6354563</a>).</li>
-          <li>강유정 수석대변인 퇴임(11.23, 문화체육관광부 장관 후보자 지명) — 『노컷뉴스』 2026.11.23 (<a href="https://www.nocutnews.co.kr/news/6611143" target="_blank" rel="noopener">nocutnews.co.kr/news/6611143</a>).</li>
-          <li>허은아 국민통합·이동연 문화체육·이주한 과학기술연구비서관 퇴임(11.29) — 『디지털타임스』 2026.11.27 (<a href="https://www.dt.co.kr/article/12097675" target="_blank" rel="noopener">dt.co.kr/article/12097675</a>). 11월 27일 사표 수리, 29일까지 근무.</li>
-          <li>최영준 보건복지·이경숙 성평등가족비서관(12.4) — 『파이낸셜뉴스』 2026.12.4 (<a href="https://www.fnnews.com/news/202612042054554651" target="_blank" rel="noopener">fnnews.com/news/202612042054554651</a>).</li>
-        </ul></li>
-    <li><b>국가안보실</b> — 정보공개 대상이 아니어서(정보공개법 제9조 1항 2호·5호) 이 칸은 전적으로 보도와 각주 2의 관보로 구성했습니다. <b>실장·차장은 임명 보도로 확인했으나, 비서관은 각자의 임명 보도가 마지막 근거이고 그 뒤 교체 여부는 확인되지 않았습니다. 여기 실린 여섯 자리가 안보실 편제의 전부라는 보장도 없습니다.</b>
-        <ul>
-          <li>강건작 제1차장·송기호 제3차장(2026.6.21 임명, 전임 김현종·오현주) — 대통령실 브리핑 및 복수 언론 보도. 이 발표에 비서관 인선은 없었습니다.</li>
-          <li>임웅순 제2차장 퇴임(11.23, 외교부 장관 후보자 지명) — 『데일리한국』 2026.11.23. 후임 미발표.</li>
-          <li>김성열 경제안보비서관(2026년 7월, 송기호 차장 승진에 따른 후임) — 『디지털데일리』 2026.7.16.</li>
-          <li>조현우 안보전략·곽태신 국방·최희덕 외교정책·정대진 통일정책비서관, 김상호 국가위기관리센터장 — 각자의 임명 보도(2025년 8월~2026년 4월).</li>
-        </ul></li>
-    <li>박성영, 「[단독] 靑 비서관 7명, 여전히 공석…부동산 등 정책 인력도 줄어」, 『국민일보』, 2026년 12월 16일.
-        <a href="https://www.kmib.co.kr/article/20261216502331" target="_blank" rel="noopener">kmib.co.kr/article/20261216502331</a><br>
-        — 국민일보가 정보공개청구로 받은 2026년 12월 8일 기준 명단에 근거한 보도입니다. 비서관 공석을 7곳으로 집계한 것이 이 인물도와 일치합니다.<br>
-        다만 그 <b>12월 8일 명단에는 성평등가족·보건복지비서관이 아직 공석으로 올라 있습니다.</b> 두 자리는 12월 4일 임명이 보도된 뒤였는데도 명단에 반영되지 않았고, 국민일보도 이를 명단 바깥의 사실로 따로 적었습니다. 각주 1의 11월 1일 명단이 11월 초 인사를 담지 못한 것과 같은 지연으로, <b>회신 명단은 늘 보도보다 늦습니다.</b></li>
+    <li><b>대통령비서실 직원 명단</b> — 정보공개 결정통지서(접수번호 18004436) 붙임, 2026년 11월 13일 생산. 청구 기준일 2026년 11월 1일, 355명.<br>
+        인물도의 부서·직위·성명이 모두 여기에 근거합니다. 회신 문서에 작성 기준일도, 실(室) 구분도 적혀 있지 않아 기준일은 청구 내용을, 실 구분은 각주 3의 편제를 따랐습니다.</li>
+    <li><b>공직자 재산공개 관보</b> — 정부공직자윤리위원회 공고 제2026-11호(2026년 10월 23일)·제2026-12호(2026년 11월 20일), 2026년 3월 정기 재산변동 공개.<br>
+        공개 대상자의 소속·직위·성명이 신규·승진·퇴직 구분과 함께 실려 교차검증에 썼습니다. 정보공개에서 빠지는 국가안보실도 포함됩니다. 재산 내역은 쓰지 않았습니다.</li>
+    <li>2026년 7월 16일 기준 358명 — 『미디어오늘』 2026년 7월 22일. <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=335959" target="_blank" rel="noopener">mediatoday.co.kr/…idxno=335959</a></li>
+    <li>2025년 9월 22일 기준 260명 — 『미디어오늘』 2025년 9월 24일. <a href="https://www.mediatoday.co.kr/news/articleView.html?idxno=329048" target="_blank" rel="noopener">mediatoday.co.kr/…idxno=329048</a></li>
+    <li><b>기준일 전후의 개별 인사 보도</b> — 붉은 점선으로 표시한 자리의 근거입니다. 모두 임명·사직 시점의 보도이며, 그 뒤의 변동은 확인되지 않았습니다.
+      <ul>
+        <li>10.1 하준경 정책실장·문신학 경제성장수석, 10.14 임광현 비서실장, 이원주 국가전략투자보좌관 — 2026년 10월 복수 언론 보도</li>
+        <li>9.1 김휘강 사이버안보비서관 — 『바이라인네트워크』 2026년 8월 31일. <a href="https://byline.network/2026/08/31-336/" target="_blank" rel="noopener">byline.network/2026/08/31-336</a></li>
+        <li>11.2 이지수 국가AI정책비서관 — 『파이낸셜뉴스』 2026년 11월 2일. <a href="https://www.fnnews.com/news/202611021655267019" target="_blank" rel="noopener">fnnews.com/news/202611021655267019</a></li>
+        <li>11.8 김태근 국정상황실장 — 『폴리뉴스』 2026년 11월 9일. <a href="https://www.polinews.co.kr/news/articleView.html?idxno=748045" target="_blank" rel="noopener">polinews.co.kr/…idxno=748045</a></li>
+        <li>11.9 최인호 정무수석 — 『뉴스1』 2026년 11월 6일. <a href="https://www.news1.kr/politics/president/6345855" target="_blank" rel="noopener">news1.kr/politics/president/6345855</a></li>
+        <li>11.11 전예현 부대변인 — 『경향신문』 2026년 11월 11일. <a href="https://www.khan.co.kr/article/202611110843001/" target="_blank" rel="noopener">khan.co.kr/article/202611110843001</a> (직급은 보도에 없어 행정관으로 임시 배치)</li>
+        <li>11.16 김성재 국민안전비서관 — 『뉴스1』 2026년 11월 15일. <a href="https://www.news1.kr/politics/president/6354563" target="_blank" rel="noopener">news1.kr/politics/president/6354563</a></li>
+        <li>11.23 강유정 수석대변인 퇴임(문화체육관광부 장관 후보자 지명) — 『노컷뉴스』 2026년 11월 23일. <a href="https://www.nocutnews.co.kr/news/6611143" target="_blank" rel="noopener">nocutnews.co.kr/news/6611143</a></li>
+        <li>11.29 허은아·이동연·이주한 비서관 퇴임 — 『디지털타임스』 2026년 11월 27일. <a href="https://www.dt.co.kr/article/12097675" target="_blank" rel="noopener">dt.co.kr/article/12097675</a></li>
+        <li>12.4 최영준 보건복지·이경숙 성평등가족비서관 — 『파이낸셜뉴스』 2026년 12월 4일. <a href="https://www.fnnews.com/news/202612042054554651" target="_blank" rel="noopener">fnnews.com/news/202612042054554651</a></li>
+      </ul></li>
+    <li><b>국가안보실</b> — 정보공개 대상이 아니어서(정보공개법 제9조 1항 2호·5호) 보도와 각주 2의 관보만으로 구성했습니다. <b>실장·차장은 임명 보도로 확인했으나 비서관은 임명 시점 이후의 변동이 확인되지 않았고, 실린 여섯 자리가 편제의 전부라는 보장도 없습니다.</b>
+      <ul>
+        <li>2026.6.21 강건작 제1차장·송기호 제3차장(전임 김현종·오현주) — 대통령실 브리핑 및 복수 언론 보도. 비서관 인선은 없었음</li>
+        <li>11.23 임웅순 제2차장 퇴임(외교부 장관 후보자 지명), 후임 미발표 — 『데일리한국』 2026년 11월 23일</li>
+        <li>2026년 7월 김성열 경제안보비서관 — 『디지털데일리』 2026년 7월 16일</li>
+        <li>조현우 안보전략·곽태신 국방·최희덕 외교정책·정대진 통일정책비서관, 김상호 국가위기관리센터장 — 각자의 임명 보도(2025년 8월~2026년 4월)</li>
+      </ul></li>
+    <li><b>공석 확인</b> — 『국민일보』 2026년 12월 16일. <a href="https://www.kmib.co.kr/article/20261216502331" target="_blank" rel="noopener">kmib.co.kr/article/20261216502331</a><br>
+        정보공개청구로 받은 2026년 12월 8일 기준 명단을 근거로 비서관 공석을 7곳으로 집계했고, 이 인물도와 일치합니다. 다만 그 12월 8일 명단에도 성평등가족·보건복지비서관이 공석으로 올라 있습니다. 12월 4일 임명이 보도된 뒤인데도 반영되지 않은 것으로, <b>회신 명단은 보도보다 늦습니다.</b></li>
   </ol>
   <div class="fn-tail">
     각주 1·3·4의 정보공개 회신은 각각 특정 시점의 스냅숏이고, 모두 국가안보실과 경호처를 제외한 대통령비서실 소속만을 대상으로 합니다. 그 사이와 그 이후의 임명·전보·면직, 그리고 안보실 인사는 개별 보도로만 확인됩니다(각주 5·6). 파견 공무원과 내정 단계 인사는 회신 명단에 반영되지 않습니다.<br>
